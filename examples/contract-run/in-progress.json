@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "run_id": "VISIT-CONTRACT-DEMO",
+  "requirements_revision": "Visit lab sample brief",
+  "mode": "execute",
+  "preflight": {
+    "url": "http://127.0.0.1:8766/visit-lab.html",
+    "organization_id": "Fictional Visit Lab",
+    "role": "Fixture operator",
+    "at": "2026-12-07T12:00:00+05:30",
+    "fixture_ids": [
+      "DEMO-VISIT-01"
+    ]
+  },
+  "cases": [],
+  "write_log": []
+}

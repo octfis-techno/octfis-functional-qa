@@ -1,0 +1,15 @@
+LICENSE
+SKILL.md
+assets/report-template.md
+assets/run-brief.md
+references/browser-execution.md
+references/report-json.md
+references/run-contract.md
+references/test-design.md
+references/zoho-books.md
+references/zoho-crm-books-sync.md
+references/zoho-crm-visits.md
+references/zoho-crm-widget.md
+references/zoho-crm.md
+scripts/check_run.py
+scripts/validate_report.py

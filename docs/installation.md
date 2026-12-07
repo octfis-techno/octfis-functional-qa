@@ -6,6 +6,8 @@ The package has one skill folder, `octfis-functional-qa/`, containing `SKILL.md`
 python tools/build_skill.py dist/octfis-functional-qa.zip
 ```
 
+The build uses the tracked [package manifest](../tools/skill-files.txt). When downloading from GitHub, the release attestation can be checked with `gh release verify-asset VERSION PATH_TO_ZIP` for immutable releases. [GitHub verification guide](https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/verify-release-integrity)
+
 Use one installation per client and scope. Keep the folder name `octfis-functional-qa`. Use your home directory for `~`, typically `%USERPROFILE%` on Windows.
 
 | Client | Place the extracted skill folder inside | Invoke it |

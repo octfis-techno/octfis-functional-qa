@@ -1,0 +1,9 @@
+{
+  "url": "http://127.0.0.1:8766/visit-lab.html",
+  "organization_id": "Fictional Visit Lab",
+  "role": "Fixture operator",
+  "at": "2026-12-07T12:00:00+05:30",
+  "id": "VIS-W01",
+  "fixture_id": "DEMO-VISIT-01",
+  "action": "Submit Save Visit with an empty outcome"
+}

@@ -1,4 +1,5 @@
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -40,7 +41,10 @@ class SkillPackageTests(unittest.TestCase):
                     self.assertTrue(path.is_file())
 
     def test_distribution_includes_installable_files_only(self):
-        expected = {*SKILL_DOCUMENTS, ROOT / "scripts" / "validate_report.py"}
+        expected = {
+            *SKILL_DOCUMENTS, ROOT / "LICENSE",
+            ROOT / "scripts" / "check_run.py", ROOT / "scripts" / "validate_report.py",
+        }
         with tempfile.TemporaryDirectory() as temporary:
             destination = Path(temporary) / "dist" / "skill.zip"
             command = [sys.executable, "-B", str(ROOT / "tools" / "build_skill.py"), str(destination)]
@@ -52,8 +56,21 @@ class SkillPackageTests(unittest.TestCase):
                 }
                 self.assertCountEqual(archive.namelist(), members)
                 for member, path in members.items():
-                    self.assertEqual(archive.read(member), path.read_bytes())
+                    self.assertEqual(archive.read(member), path.read_bytes().replace(b"\r\n", b"\n"))
             original = destination.read_bytes()
             duplicate = subprocess.run(command, capture_output=True, timeout=10)
             self.assertNotEqual(duplicate.returncode, 0)
             self.assertEqual(destination.read_bytes(), original)
+
+            source = Path(temporary) / "copy"
+            for path in expected | {ROOT / "tools" / "build_skill.py", ROOT / "tools" / "skill-files.txt"}:
+                copy = source / path.relative_to(ROOT)
+                copy.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(path, copy)
+            (source / "assets" / "unpublished-draft.md").write_text("Fictional draft.", encoding="utf-8")
+            other = Path(temporary) / "other.zip"
+            subprocess.run(
+                [sys.executable, "-B", str(source / "tools" / "build_skill.py"), str(other)],
+                check=True, capture_output=True, timeout=10,
+            )
+            self.assertEqual(other.read_bytes(), original)

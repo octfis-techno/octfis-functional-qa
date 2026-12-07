@@ -27,3 +27,17 @@ jobs:
       - run: python -B -m unittest discover -s tests -v
       - run: python -B scripts/validate_report.py examples/quote-widget/report.json
       - run: python -B scripts/validate_report.py examples/zoho-crm-visit/report.json
+      - run: python -B scripts/check_run.py checkpoint examples/contract-run/contract.json examples/contract-run/checkpoint.json --previous-report examples/contract-run/in-progress.json
+      - run: python -B scripts/check_run.py validate examples/contract-run/contract.json examples/contract-run/report.json --require-ready
+
+  release-checks:
+    name: Release checks
+    needs: report-validator
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Require success across the test matrix
+        env:
+          MATRIX_RESULT: ${{ needs.report-validator.result }}
+        run: test "$MATRIX_RESULT" = success

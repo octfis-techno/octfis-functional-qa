@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "run_id": "VISIT-CONTRACT-DEMO",
+  "requirements_revision": "Visit lab sample brief",
+  "mode": "execute",
+  "build": "Fictional local fixture",
+  "review_owner": "Demo reviewer",
+  "target": {
+    "url": "http://127.0.0.1:8766/visit-lab.html",
+    "organization_id": "Fictional Visit Lab",
+    "role": "Fixture operator",
+    "fixture_ids": [
+      "DEMO-VISIT-01"
+    ]
+  },
+  "requirements": [
+    {
+      "id": "VIS-R01",
+      "statement": "Reject a save without an outcome and keep the stored outcome unchanged.",
+      "critical": true
+    },
+    {
+      "id": "VIS-R02",
+      "statement": "A saved outcome stays attached to the same Visit and Account on reload.",
+      "critical": true
+    },
+    {
+      "id": "VIS-R03",
+      "statement": "Cancel leaves the previously saved outcome in place.",
+      "critical": false
+    }
+  ],
+  "allowed_writes": [
+    {
+      "id": "VIS-W01",
+      "url": "http://127.0.0.1:8766/visit-lab.html",
+      "fixture_id": "DEMO-VISIT-01",
+      "action": "Submit Save Visit with an empty outcome",
+      "isolation": "Fictional loopback fixture with tab-scoped storage and no external services."
+    },
+    {
+      "id": "VIS-W02",
+      "url": "http://127.0.0.1:8766/visit-lab.html",
+      "fixture_id": "DEMO-VISIT-01",
+      "action": "Save Follow-up needed",
+      "isolation": "Fictional loopback fixture with tab-scoped storage and no external services."
+    }
+  ]
+}

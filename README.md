@@ -10,7 +10,8 @@ An Agent Skill for browser-based functional QA, UAT, and regression testing in Z
 
 - A case matrix that maps acceptance criteria to stable requirement and case IDs.
 - A Markdown report with expected and actual results, redacted evidence, defects, and coverage gaps.
-- A JSON companion and an offline Python validator for IDs, requirement coverage, evidence references, and results.
+- A versioned contract, checked JSON report, and Markdown export. The offline checker flags omitted approved requirements, contradictory verdicts, missing evidence files, and unresolved writes.
+- An offline checkpoint compares each proposed write with the approved tenant, role, URL, fixture and action. Browser controls or supervision supply enforcement during execution.
 - Zoho CRM guides for layouts, Blueprint, workflows, Visits, Meetings, and embedded widgets.
 - Zoho Books guides for invoices, approvals, payment allocation, credits, reconciliation, and testing regional configuration. A cross-product guide covers CRM–Books field mapping, record matching, and delayed sync.
 
@@ -29,6 +30,7 @@ Ask for a case matrix to use the skill in plan-only mode. The instruction packag
 - [CRM Visit browser lab](examples/zoho-crm-visit/README.md) to practice form validation, persistence, and cancellation in a fictional local app.
 - [Zoho Books worked case design](examples/zoho-books/README.md) for a draft invoice, an offline test payment, and credit allocation.
 - [CRM widget report example](examples/quote-widget/README.md) with a report you can validate locally using Python 3.10 or newer.
+- [Contract and report example](examples/contract-run/README.md) with run checks, a proposed write checkpoint, and a sample write log.
 
 ```sh
 python scripts/validate_report.py examples/quote-widget/report.json
@@ -50,4 +52,4 @@ The example intentionally includes a failed test. The command succeeds because t
 | [`docs/`](docs/) | Client installation, first-run prompt, research notes, and evaluation scenarios |
 | [`.github/`](.github/) | CI and issue intake |
 
-Authorized sandbox and staging workflows are the scope of this skill. Use synthetic records and approved evidence storage. A human owns release approval. For contributions and local checks, see [CONTRIBUTING.md](CONTRIBUTING.md).
+Use authorized sandbox and staging workflows with synthetic records and approved evidence storage. A human owns release approval. See the [verification matrix](docs/evaluation.md) for tested surfaces and [contribution guide](CONTRIBUTING.md) for local checks. [MIT License](LICENSE)
