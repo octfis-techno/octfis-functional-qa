@@ -13,7 +13,9 @@
 - In-scope requirement IDs, expected results, and business-critical flags:
 - Explicit exclusions and stop conditions:
 - Prior test report or regression baseline:
-- Run mode: plan only / execute and report / retest
+- Run mode: intake / plan only / execute and report / retest
+- Approved run contract location and named scope owner:
+- For each approved write: action ID, exact URL, synthetic fixture, and evidence that side effects are isolated:
 - Allowed evidence location, redaction rules, and retention owner:
 - Report reviewer and release owner:
 

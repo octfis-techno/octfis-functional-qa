@@ -1,4 +1,6 @@
-# JSON report contract
+# Legacy JSON report contract
+
+For new runs, use the [versioned run contract and report](run-contract.md). This format remains compatible with reports created by v3.1 and earlier.
 
 Write one UTF-8 JSON object per run. Use stable, nonblank text for `run_id`, `environment`, `build`, and `requirements_revision`. Use an explicit value such as `"unknown"` for unavailable metadata. Extra fields are allowed.
 

@@ -1,41 +1,40 @@
 """Build the installable skill without copying repository or run artifacts."""
 
 import argparse
-from pathlib import Path
-from zipfile import ZIP_DEFLATED, ZipFile
+from io import BytesIO
+from pathlib import Path, PurePosixPath
+from zipfile import ZipFile, ZipInfo
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_NAME = "octfis-functional-qa"
-PACKAGE_TYPES = {
-    "assets": {".md"},
-    "references": {".md"},
-    "scripts": {".py"},
-}
 
 
 def build_archive(root: Path, destination: Path) -> None:
-    files = [root / "SKILL.md"]
-    for directory, suffixes in PACKAGE_TYPES.items():
-        package_directory = root / directory
-        if not package_directory.is_dir() or package_directory.is_symlink():
-            raise ValueError(f"Missing or invalid package directory: {directory}")
-        files.extend(
-            path for path in sorted(package_directory.iterdir())
-            if not path.name.startswith(".") and path.suffix in suffixes
-        )
-
-    contents = {}
-    for path in files:
-        if not path.is_file() or path.is_symlink():
-            raise ValueError(f"Missing or invalid package file: {path.relative_to(root)}")
-        member = path.relative_to(root).as_posix()
-        contents[f"{SKILL_NAME}/{member}"] = path.read_bytes()
+    root = root.resolve()
+    entries = (root / "tools" / "skill-files.txt").read_text(encoding="utf-8").splitlines()
+    if "SKILL.md" not in entries or len(set(entries)) != len(entries):
+        raise ValueError("The skill manifest must contain SKILL.md and distinct file paths.")
+    payload = BytesIO()
+    with ZipFile(payload, "w") as archive:
+        for entry in sorted(entries):
+            relative = PurePosixPath(entry)
+            if (not relative.parts or relative.is_absolute() or relative.as_posix() != entry
+                    or ".." in relative.parts or "\\" in entry or ":" in entry):
+                raise ValueError(f"Invalid package path: {entry!r}")
+            source = root.joinpath(*relative.parts)
+            if not source.is_file() or source.resolve() != source:
+                raise ValueError(f"Missing, linked, or invalid package file: {entry}")
+            contents = source.read_bytes().replace(b"\r\n", b"\n")
+            # Store plain text with fixed ZIP metadata for identical output across hosts.
+            member = ZipInfo(f"{SKILL_NAME}/{entry}", date_time=(1980, 1, 1, 0, 0, 0))
+            member.create_system = 3
+            member.external_attr = 0o100644 << 16
+            archive.writestr(member, contents)
 
     destination.parent.mkdir(parents=True, exist_ok=True)
-    with ZipFile(destination, "x", compression=ZIP_DEFLATED) as archive:
-        for member, content in contents.items():
-            archive.writestr(member, content)
+    with destination.open("xb") as output:
+        output.write(payload.getbuffer())
 
 
 def main() -> None:

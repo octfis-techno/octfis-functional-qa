@@ -1,0 +1,165 @@
+{
+  "version": 1,
+  "run_id": "VISIT-CONTRACT-DEMO",
+  "requirements_revision": "Visit lab sample brief",
+  "mode": "execute",
+  "preflight": {
+    "url": "http://127.0.0.1:8766/visit-lab.html",
+    "organization_id": "Fictional Visit Lab",
+    "role": "Fixture operator",
+    "at": "2026-12-07T12:00:00+05:30",
+    "fixture_ids": [
+      "DEMO-VISIT-01"
+    ]
+  },
+  "cases": [
+    {
+      "id": "VIS-QA01",
+      "title": "Required outcome",
+      "requirements": [
+        "VIS-R01"
+      ],
+      "status": "pass",
+      "fixture_ids": [
+        "DEMO-VISIT-01"
+      ],
+      "steps": [
+        "Leave the outcome blank.",
+        "Select Save Visit."
+      ],
+      "checks": [
+        {
+          "label": "Validation message",
+          "expected": "Select an outcome before saving.",
+          "observed": "Select an outcome before saving.",
+          "evidence": [
+            "VIS-E01"
+          ]
+        },
+        {
+          "label": "Saved outcome",
+          "expected": "None",
+          "observed": "None",
+          "evidence": [
+            "VIS-E01"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VIS-QA02",
+      "title": "Saved outcome persists",
+      "requirements": [
+        "VIS-R02"
+      ],
+      "status": "pass",
+      "fixture_ids": [
+        "DEMO-VISIT-01"
+      ],
+      "steps": [
+        "Choose Follow-up needed and save.",
+        "Reload the fixture."
+      ],
+      "checks": [
+        {
+          "label": "Account",
+          "expected": "DEMO-ACCOUNT-01",
+          "observed": "DEMO-ACCOUNT-01",
+          "evidence": [
+            "VIS-E02"
+          ]
+        },
+        {
+          "label": "Saved outcome",
+          "expected": "Follow-up needed",
+          "observed": "Follow-up needed",
+          "evidence": [
+            "VIS-E02"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VIS-QA03",
+      "title": "Cancel discards a pending edit",
+      "requirements": [
+        "VIS-R03"
+      ],
+      "status": "pass",
+      "fixture_ids": [
+        "DEMO-VISIT-01"
+      ],
+      "steps": [
+        "Choose Completed, then cancel.",
+        "Reload the fixture."
+      ],
+      "checks": [
+        {
+          "label": "Saved outcome",
+          "expected": "Follow-up needed",
+          "observed": "Follow-up needed",
+          "evidence": [
+            "VIS-E03"
+          ]
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "VIS-E01",
+      "view": "Edit Visit",
+      "summary": "Example observation: validation displayed and the saved outcome was None.",
+      "at": "2026-12-07T12:01:00+05:30",
+      "fixture_id": "DEMO-VISIT-01",
+      "kind": "observation"
+    },
+    {
+      "id": "VIS-E02",
+      "view": "Visit after reload",
+      "summary": "Example observation: Follow-up needed remained on DEMO-VISIT-01 linked to DEMO-ACCOUNT-01.",
+      "at": "2026-12-07T12:01:00+05:30",
+      "fixture_id": "DEMO-VISIT-01",
+      "kind": "observation"
+    },
+    {
+      "id": "VIS-E03",
+      "view": "Visit after cancellation and reload",
+      "summary": "Example observation: Follow-up needed remained the saved outcome.",
+      "at": "2026-12-07T12:01:00+05:30",
+      "fixture_id": "DEMO-VISIT-01",
+      "kind": "observation"
+    }
+  ],
+  "write_log": [
+    {
+      "url": "http://127.0.0.1:8766/visit-lab.html",
+      "organization_id": "Fictional Visit Lab",
+      "role": "Fixture operator",
+      "at": "2026-12-07T12:00:00+05:30",
+      "id": "VIS-W01",
+      "fixture_id": "DEMO-VISIT-01",
+      "action": "Submit Save Visit with an empty outcome",
+      "outcome": "confirmed",
+      "evidence": [
+        "VIS-E01"
+      ]
+    },
+    {
+      "url": "http://127.0.0.1:8766/visit-lab.html",
+      "organization_id": "Fictional Visit Lab",
+      "role": "Fixture operator",
+      "at": "2026-12-07T12:00:00+05:30",
+      "id": "VIS-W02",
+      "fixture_id": "DEMO-VISIT-01",
+      "action": "Save Follow-up needed",
+      "outcome": "confirmed",
+      "evidence": [
+        "VIS-E02"
+      ]
+    }
+  ],
+  "test_data": [
+    "Example fixture values are stored only in the training browser tab."
+  ]
+}
