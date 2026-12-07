@@ -1,12 +1,15 @@
 # Project QA run brief
 
-- Project, feature and business owner:
+- Project, Zoho product(s), feature and business owner:
 - Run ID and requirement source/revision:
-- Approved sandbox/staging tenant URL(s), organization and build:
-- Browser entry point(s) and tester role(s):
+- Approved test URL(s), organization label/ID, edition/region, build and time zone:
+- Browser tab and exact entry point(s), tester role/profile and layout:
 - Synthetic fixture IDs, required starting values, and reset owner:
 - What may be read or changed (default: read-only):
-- External side effects disabled/isolated, or excluded steps:
+- External actions and connected environments verified isolated, or excluded steps:
+- Visit type, if relevant: custom workflow/widget, Meeting/check-in, or website Visit:
+- Books settings, if relevant: base currency, tax mode, rounding and business approval owner:
+- Integration settings, if relevant: source/destination, sync direction, match key and expected wait window:
 - In-scope requirement IDs, expected results, and business-critical flags:
 - Explicit exclusions and stop conditions:
 - Prior test report or regression baseline:

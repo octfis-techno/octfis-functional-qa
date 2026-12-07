@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fictional Visit Workflow Lab</title>
+  <style>
+    body { max-width: 44rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui, sans-serif; color: #17232c; }
+    fieldset { border: 1px solid #667783; padding: 1rem; }
+    label, select { display: block; margin-block: .5rem; }
+    select, button { font: inherit; padding: .3rem .6rem; }
+    button + button { margin-inline-start: .5rem; }
+    [role=alert] { color: #9a2b24; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Fictional Visit Workflow Lab</h1>
+    <dl>
+      <dt>Visit</dt><dd>DEMO-VISIT-01</dd>
+      <dt>Account</dt><dd>DEMO-ACCOUNT-01</dd>
+      <dt>Saved outcome</dt><dd id="saved-outcome">None</dd>
+    </dl>
+    <form novalidate>
+      <fieldset>
+        <legend>Edit Visit</legend>
+        <label for="outcome">Outcome (required)</label>
+        <select id="outcome" required aria-describedby="error">
+          <option value="">Select an outcome</option>
+          <option>Follow-up needed</option>
+          <option>Completed</option>
+        </select>
+        <button type="submit">Save Visit</button>
+        <button type="button" id="cancel">Cancel</button>
+        <p id="error" role="alert"></p>
+        <p id="notice" role="status"></p>
+      </fieldset>
+    </form>
+  </main>
+  <script>
+    const form = document.querySelector("form");
+    const outcome = document.querySelector("#outcome");
+    const saved = document.querySelector("#saved-outcome");
+    const error = document.querySelector("#error");
+    const notice = document.querySelector("#notice");
+    const storageKey = "octfis-visit-lab:DEMO-VISIT-01";
+    let savedOutcome = sessionStorage.getItem(storageKey) || "";
+
+    function showSavedOutcome() {
+      saved.textContent = savedOutcome || "None";
+      outcome.value = savedOutcome;
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      error.textContent = "";
+      notice.textContent = "";
+      outcome.removeAttribute("aria-invalid");
+      if (!outcome.value) {
+        outcome.setAttribute("aria-invalid", "true");
+        error.textContent = "Select an outcome before saving.";
+        outcome.focus();
+        return;
+      }
+      savedOutcome = outcome.value;
+      sessionStorage.setItem(storageKey, savedOutcome);
+      showSavedOutcome();
+      notice.textContent = "Visit saved.";
+    });
+
+    document.querySelector("#cancel").addEventListener("click", () => {
+      showSavedOutcome();
+      outcome.removeAttribute("aria-invalid");
+      error.textContent = "";
+      notice.textContent = "Edits discarded.";
+    });
+
+    showSavedOutcome();
+  </script>
+</body>
+</html>

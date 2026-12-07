@@ -2,30 +2,33 @@
 
 [![Checks](https://github.com/octfis-techno/octfis-functional-qa/actions/workflows/checks.yml/badge.svg)](https://github.com/octfis-techno/octfis-functional-qa/actions/workflows/checks.yml)
 
-An Agent Skill for browser-based functional QA, user acceptance testing, and regression testing. Give your agent an approved requirement and a test session. It turns the requirement into traceable cases and reports what passed, what failed, and what could not be verified.
+An Agent Skill for browser-based functional QA, UAT, and regression testing in Zoho CRM and Zoho Books. Give your agent the requirements in a chat message or document and access to the approved test session. The skill turns those requirements into traceable cases, evidence-backed verdicts, and a report.
 
-**Start here** · [Install and run](#install-and-run) · [Worked example](examples/quote-widget/README.md) · [Skill instructions](SKILL.md)
+**Start here** · [Install for your agent](docs/installation.md) · [Copy the first-run prompt](docs/first-run.md) · [Skill instructions](SKILL.md)
 
 ## What you get
 
 - A case matrix that maps acceptance criteria to stable requirement and case IDs.
 - A Markdown report with expected and actual results, redacted evidence, defects, and coverage gaps.
 - A JSON companion and an offline Python validator for IDs, requirement coverage, evidence references, and results.
-- A Zoho CRM widget guide for testing records in their actual CRM context and verifying persistence.
+- Zoho CRM guides for layouts, Blueprint, workflows, Visits, Meetings, and embedded widgets.
+- Zoho Books guides for invoices, approvals, payment allocation, credits, reconciliation, and testing regional configuration. A cross-product guide covers CRM–Books field mapping, record matching, and delayed sync.
 
 ## Install and run
 
-1. Download the [installable ZIP](https://github.com/octfis-techno/octfis-functional-qa/releases/latest) and extract its `octfis-functional-qa` folder. For installation from source, copy `SKILL.md`, `assets/`, `references/`, and `scripts/` from the repository root into a folder named `octfis-functional-qa`. Place that folder inside your application repository’s `.agents/skills/` or your personal `~/.agents/skills/` on macOS and Linux or `%USERPROFILE%\.agents\skills\` on Windows. [Codex skill setup](https://learn.chatgpt.com/docs/build-skills)
+1. Follow the [installation guide](docs/installation.md) for Codex, Claude Code, Claude.ai, or Google Antigravity. Use a [packaged release](https://github.com/octfis-techno/octfis-functional-qa/releases) or build the current source with `python tools/build_skill.py dist/octfis-functional-qa.zip`.
 2. Complete the [run brief](assets/run-brief.md). Include the approved requirements, allowed test actions, and synthetic fixtures. If you want browser execution, sign in yourself to the approved test environment and provide access to that browser session.
-3. Invoke the skill explicitly in Codex.
+3. Invoke the skill in your client and use the [first-run prompt](docs/first-run.md).
 
-   > Use $octfis-functional-qa with the attached run brief and acceptance criteria. Verify the approved staging flow, then return Markdown and JSON reports with evidence. Flag any blocked cases and leave the release decision to the release owner.
+   > Use OCTFIS Functional QA with the requirements I supplied. Verify the approved test flow and produce Markdown and JSON reports with evidence, coverage gaps, and blocked cases.
 
 Ask for a case matrix to use the skill in plan-only mode. The instruction package follows the Agent Skills format. Installation and browser support vary by client. [Agent Skills specification](https://agentskills.io/specification)
 
 ### Try without a test environment
 
-Read the [synthetic quote example](examples/quote-widget/README.md), then validate its JSON report from the repository root using Python 3.10 or newer. The validator uses only the standard library.
+- [CRM Visit browser lab](examples/zoho-crm-visit/README.md) to practice form validation, persistence, and cancellation in a fictional local app.
+- [Zoho Books worked case design](examples/zoho-books/README.md) for a draft invoice, an offline test payment, and credit allocation.
+- [CRM widget report example](examples/quote-widget/README.md) with a report you can validate locally using Python 3.10 or newer.
 
 ```sh
 python scripts/validate_report.py examples/quote-widget/report.json
@@ -39,11 +42,12 @@ The example intentionally includes a failed test. The command succeeds because t
 | --- | --- |
 | [`SKILL.md`](SKILL.md) | Skill entry point and QA workflow |
 | [`assets/`](assets/) | Run brief and report templates |
-| [`references/`](references/) | Test design, Zoho CRM widget guidance, and JSON report contract |
+| [`references/`](references/) | Zoho product guides, browser execution, and test and report contracts |
 | [`scripts/`](scripts/) | Offline report validator |
-| [`examples/`](examples/) | Synthetic walkthrough and sample output |
+| [`examples/`](examples/) | Fictional CRM and Books examples and a browser practice fixture |
+| [`tools/`](tools/) | Builds the installable ZIP for all supported clients |
 | [`tests/`](tests/) | Automated report validator and package checks |
-| [`docs/`](docs/) | Design references and agent evaluation scenarios |
+| [`docs/`](docs/) | Client installation, first-run prompt, research notes, and evaluation scenarios |
 | [`.github/`](.github/) | CI and issue intake |
 
 Authorized sandbox and staging workflows are the scope of this skill. Use synthetic records and approved evidence storage. A human owns release approval. For contributions and local checks, see [CONTRIBUTING.md](CONTRIBUTING.md).

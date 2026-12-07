@@ -1,0 +1,72 @@
+{
+  "run_id": "VISIT-LAB-2026-12-07",
+  "environment": "Fictional local browser fixture",
+  "build": "3.1.0 fixture",
+  "requirements_revision": "Visit lab sample brief",
+  "requirements": [
+    {
+      "id": "VIS-R01",
+      "critical": true
+    },
+    {
+      "id": "VIS-R02",
+      "critical": true
+    },
+    {
+      "id": "VIS-R03",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "VIS-QA01",
+      "requirements": [
+        "VIS-R01"
+      ],
+      "status": "pass",
+      "expected": "Save with an empty outcome displays validation and leaves the stored outcome unchanged.",
+      "actual": "The validation message appeared. Saved outcome remained None.",
+      "steps": [
+        "Open a new session for DEMO-VISIT-01 and confirm Saved outcome is None.",
+        "Leave Outcome blank and click Save Visit."
+      ],
+      "evidence": [
+        "Browser observation on DEMO-VISIT-01: Select an outcome before saving. Saved outcome: None."
+      ]
+    },
+    {
+      "id": "VIS-QA02",
+      "requirements": [
+        "VIS-R02"
+      ],
+      "status": "pass",
+      "expected": "Follow-up needed persists on the same Visit and Account after reload.",
+      "actual": "Save showed Visit saved. After reload, DEMO-VISIT-01 still showed Follow-up needed linked to DEMO-ACCOUNT-01.",
+      "steps": [
+        "Select Follow-up needed and click Save Visit.",
+        "Reload and read the Visit, Account, and Saved outcome."
+      ],
+      "evidence": [
+        "After save: Visit saved.",
+        "After reload: Visit DEMO-VISIT-01; Account DEMO-ACCOUNT-01; Saved outcome Follow-up needed."
+      ]
+    },
+    {
+      "id": "VIS-QA03",
+      "requirements": [
+        "VIS-R03"
+      ],
+      "status": "pass",
+      "expected": "Cancel restores Follow-up needed and discards the pending Completed value.",
+      "actual": "Cancel showed Edits discarded. The form and saved value showed Follow-up needed and reload preserved it.",
+      "steps": [
+        "With Follow-up needed already saved, select Completed without saving.",
+        "Click Cancel and inspect the current value. Reload and verify the saved value again."
+      ],
+      "evidence": [
+        "After cancel: Edits discarded. The selected and saved outcomes were Follow-up needed.",
+        "After reload: Saved outcome Follow-up needed."
+      ]
+    }
+  ]
+}

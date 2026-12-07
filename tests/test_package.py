@@ -1,6 +1,10 @@
 import re
+import subprocess
+import sys
+import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,3 +38,22 @@ class SkillPackageTests(unittest.TestCase):
                     relative = path.relative_to(ROOT)
                     self.assertIn(relative.parts[0], PACKAGE_DIRECTORIES | {"SKILL.md"})
                     self.assertTrue(path.is_file())
+
+    def test_distribution_includes_installable_files_only(self):
+        expected = {*SKILL_DOCUMENTS, ROOT / "scripts" / "validate_report.py"}
+        with tempfile.TemporaryDirectory() as temporary:
+            destination = Path(temporary) / "dist" / "skill.zip"
+            command = [sys.executable, "-B", str(ROOT / "tools" / "build_skill.py"), str(destination)]
+            subprocess.run(command, check=True, capture_output=True, timeout=10)
+            with ZipFile(destination) as archive:
+                members = {
+                    f"octfis-functional-qa/{path.relative_to(ROOT).as_posix()}": path
+                    for path in expected
+                }
+                self.assertCountEqual(archive.namelist(), members)
+                for member, path in members.items():
+                    self.assertEqual(archive.read(member), path.read_bytes())
+            original = destination.read_bytes()
+            duplicate = subprocess.run(command, capture_output=True, timeout=10)
+            self.assertNotEqual(duplicate.returncode, 0)
+            self.assertEqual(destination.read_bytes(), original)

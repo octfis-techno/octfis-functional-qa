@@ -26,3 +26,4 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: python -B -m unittest discover -s tests -v
       - run: python -B scripts/validate_report.py examples/quote-widget/report.json
+      - run: python -B scripts/validate_report.py examples/zoho-crm-visit/report.json

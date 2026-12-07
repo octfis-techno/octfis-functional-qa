@@ -1,10 +1,11 @@
 # Functional QA Report
 
 - Project, feature, and run ID:
-- Environment, build or version, and date:
+- Product, approved organization, build or version, date, and time zone:
 - Approved role and fixture IDs:
 - Requirements source:
-- Mode: browser-only / other explicitly authorized mode
+- Mode: plan only / browser execution / retest
+- Browser, device, and integration boundaries:
 - Coverage: planned N; Pass N; Fail N; Blocked N; Not Tested N (must sum to planned N)
 - Human release owner:
 - Review recommendation: retest after fixes / ready for human review / insufficient evidence
@@ -24,3 +25,6 @@ List critical requirements with failing, blocked, untested, or uncovered cases, 
 
 ## Test data
 List synthetic records created, edited, or left behind. No credentials or customer data.
+
+## Pending or uncertain outcomes
+Record any uncertain save or delayed sync with the last observed state, evidence reference, expected completion window, and follow-up owner.

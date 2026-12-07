@@ -4,5 +4,6 @@ __pycache__/
 .env
 .env.*
 .qa-runs/
+dist/
 playwright-report/
 test-results/
