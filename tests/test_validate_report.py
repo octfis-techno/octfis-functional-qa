@@ -8,8 +8,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SKILL = ROOT / "skills" / "octfis-functional-qa"
-SCRIPT = SKILL / "scripts" / "validate_report.py"
+SCRIPT = ROOT / "scripts" / "validate_report.py"
 EXAMPLE = ROOT / "examples" / "quote-widget" / "report.json"
 SPEC = importlib.util.spec_from_file_location("validate_report", SCRIPT)
 VALIDATOR = importlib.util.module_from_spec(SPEC)

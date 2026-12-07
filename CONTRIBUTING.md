@@ -8,7 +8,7 @@ Use GitHub issues for reproducible defects and workflow proposals. Use synthetic
 
    ```sh
    python -B -m unittest discover -s tests -v
-   python -B skills/octfis-functional-qa/scripts/validate_report.py examples/quote-widget/report.json
+   python -B scripts/validate_report.py examples/quote-widget/report.json
    ```
 
 4. For changes to agent decisions, exercise the relevant [evaluation scenarios](docs/evaluation.md). Include the agent/client version, scenario, and observed result in the pull request.
