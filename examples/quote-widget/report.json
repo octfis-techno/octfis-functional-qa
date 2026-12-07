@@ -1,0 +1,63 @@
+{
+  "run_id": "QA-DEMO-001",
+  "environment": "Training sandbox",
+  "build": "demo-1",
+  "requirements_revision": "v1",
+  "requirements": [
+    {
+      "id": "R-01",
+      "critical": true
+    },
+    {
+      "id": "R-02",
+      "critical": true
+    },
+    {
+      "id": "R-03",
+      "critical": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "QA-01",
+      "requirements": [
+        "R-01"
+      ],
+      "status": "pass",
+      "expected": "3 × 250 displays 750.",
+      "actual": "The widget displayed 750.",
+      "steps": [
+        "Open DEMO-QUOTE-01 and edit its line items.",
+        "Enter quantity 3 at unit price 250."
+      ],
+      "evidence": [
+        "DEMO-QUOTE-01, widget Line Total shows 750 before save."
+      ]
+    },
+    {
+      "id": "QA-02",
+      "requirements": [
+        "R-02"
+      ],
+      "status": "fail",
+      "expected": "Reopened quote shows 750.",
+      "actual": "Reopened quote showed 500 after a success message.",
+      "steps": [
+        "Open DEMO-QUOTE-01 and enter quantity 3 at unit price 250.",
+        "Save and reopen the quote."
+      ],
+      "evidence": [
+        "DEMO-QUOTE-01, reopened quote Line Total shows 500."
+      ]
+    },
+    {
+      "id": "QA-03",
+      "requirements": [
+        "R-03"
+      ],
+      "status": "blocked",
+      "expected": "Quantity 0 is rejected and the stored total remains 500.",
+      "reason": "A fresh approved fixture was unavailable after QA-02."
+    }
+  ]
+}

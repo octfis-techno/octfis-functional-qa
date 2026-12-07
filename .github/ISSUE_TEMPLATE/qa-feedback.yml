@@ -1,0 +1,17 @@
+name: QA skill feedback
+description: Report a reproducible problem or propose a functional QA improvement.
+body:
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Scenario
+      description: Include the skill revision, agent client, and a synthetic prompt or requirement.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and observed behavior
+      description: Use sanitized evidence and omit credentials, private URLs, and customer data.
+    validations:
+      required: true
